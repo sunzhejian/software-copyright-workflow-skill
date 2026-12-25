@@ -1,0 +1,22 @@
+{
+  "_comment": "复制本文件为 applicant_profile.local.json 后填写您的真实信息（*.local.json 已被 .gitignore 忽略，绝不提交到 Git）。",
+  "copyright_owner": "XX大学",
+  "owner_type": "事业单位法人",
+  "software_category": "应用软件",
+  "development_mode": "单独开发",
+  "originality": "原创",
+  "publish_status": "未发表",
+  "first_publish_date": "",
+  "rights_scope": "全部权利",
+  "rights_acquisition": "原始取得",
+  "dev_hardware": "AMD Ryzen 9 / 32GB内存 / 64位PC",
+  "run_hardware": "AMD Ryzen 9 / 32GB内存 / 64位PC",
+  "dev_os": "Windows 11 64位",
+  "dev_tools": "开发环境: Windows 11 64位/开发工具: VS Code 1.88, Git",
+  "contact": {
+    "name": "张三",
+    "phone": "13800138000",
+    "postal_code": "150030",
+    "address": "中国 XX省 XX市 XX区 XX路1号"
+  }
+}

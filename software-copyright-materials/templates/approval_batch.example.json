@@ -1,0 +1,35 @@
+{
+  "_comment": "复制为 approval_batch.local.json 后填入真实姓名与学号/教工号；严禁将含个人信息的 .local.json 提交到仓库。",
+  "workspace_root": "E:/WORK/软著开发",
+  "source_subdir_name": "签章页与软件申请说明",
+  "zip_name": "软件著作权申请说明与签章页.zip",
+  "applicant": {
+    "name": "李明",
+    "student_id": "A20240001"
+  },
+  "default_developers": [
+    { "name": "李明", "student_id": "A20240001" },
+    { "name": "王芳", "student_id": "S2501000001" }
+  ],
+  "projects": [
+    {
+      "seq": "01",
+      "project_dir": "01_DemoProject_水资源调度",
+      "software_name": "示例流域数字孪生水资源优化调度系统",
+      "supervisor_name": "张老师",
+      "supervisor_id": "Z10001",
+      "developers": [
+        { "name": "李明", "student_id": "A20240001" },
+        { "name": "王芳", "student_id": "S2501000001" },
+        { "name": "赵华", "student_id": "A20240002" }
+      ]
+    },
+    {
+      "seq": "02",
+      "project_dir": "02_DemoProject_防洪推演",
+      "software_name": "示例梯级水库防洪调度推演系统",
+      "supervisor_name": "陈老师",
+      "supervisor_id": "Z10002"
+    }
+  ]
+}

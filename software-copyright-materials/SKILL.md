@@ -8,10 +8,11 @@ description: >
   drafts for user confirmation, then uses a pinned OfficeCLI backend to produce final
   Word documents and TXT.
 metadata:
-  short-description: 生成软著申请资料 Word/TXT
-  author: Fokkyp
-  version: "2.5"
-  repository: https://github.com/Fokkyp/SoftwareCopyright-Skill
+  short-description: 生成并交付软著申请全套材料（Word/PDF/TXT/网报指南/校内申请说明与签章打包）
+  author: sunzhejian (extended from Fokkyp/SoftwareCopyright-Skill)
+  version: "3.0"
+  upstream: https://github.com/Fokkyp/SoftwareCopyright-Skill
+  repository: https://github.com/sunzhejian/software-copyright-workflow-skill
 ---
 
 # 软著申请资料生成
@@ -56,6 +57,8 @@ metadata:
 - 写操作手册前读 [manual_structure.md](references/manual_structure.md)。
 - 用户选择自动截图后读 [playwright_cli_screenshots.md](references/playwright_cli_screenshots.md)。
 - 正式生成和校验 DOCX 前读 [officecli_backend.md](references/officecli_backend.md)。
+- 批量高校/机构申报、单份归档、PDF 第 30 页防退件与校内申请说明/签章页打包前读 [university_batch_workflow.md](references/university_batch_workflow.md)。
+- 截图前 UI 优化、GIS 卫星底图密钥防泄露与 SPA 登录态截图前读 [ui_polish_and_security.md](references/ui_polish_and_security.md)。
 
 ## 强制人工门禁
 
@@ -470,6 +473,47 @@ officecli view <生成的docx> screenshot --grid auto --render auto -o <预览.p
 ```
 
 `validate` 只证明 OpenXML 结构可读，不能证明分页正确。Windows 且安装 Word 时由 OfficeCLI 使用 `stats --page-count` 读取自动分页后的真实页数；前 30 页/后 30 页文档必须分别正好 30 页，否则生成失败并要求重新校准选材量，不得改回人工固定分页。其他环境先用 OfficeCLI HTML 预览，再用 Word/WPS 打开最终文件复核页数。只使用 OfficeCLI 后端，不引入其他 DOCX 渲染依赖。
+
+### 12. 正式 PDF 导出、第 30 页行数校准与纯黑/密钥合规核验（v3.0 新增）
+
+中国版权保护中心线上申报实际要求上传 **合并后的 60 页源程序 PDF** 与 **操作手册 PDF**。在 Word 8pt/13pt 排版下每页可容 56 行，若前 30 页仍按 55×30=1650 行截取，第 30 页往往仅剩 26 行（低于 ≥50 行审查线）。正式导出与合规核验使用：
+
+```bash
+<PYTHON> "<SKILL_DIR>/scripts/export_and_verify_pdf.py" \
+  --front-docx "正式资料/<软件全称>-代码(前30页).docx" \
+  --back-docx "正式资料/<软件全称>-代码(后30页).docx" \
+  --manual-docx "正式资料/<软件全称>_操作手册.docx" \
+  --out-dir "<项目终版交付目录>" \
+  --software-name "<软件全称>" \
+  --version "<版本号>"
+```
+
+脚本自动完成：清理 `word/styles.xml` 中残留蓝色标题样式 → Word 原生导出（或 LibreOffice 回退）→ 合并 `<软件全称>-源程序鉴别材料(60页).pdf` → 逐页审计（严格 60 页、页眉 1–60 连续且含版本号、**第 1–59 页每页均 ≥ 50 行**、100% 纯黑 `#000000`、0 空白页、0 占位符、0 密钥泄露）。
+
+### 13. 网报对照指南与安全 AI 填报提示词（v3.0 新增）
+
+可对单个或多个终版项目目录一键生成 `AI网报执行提示词.md`（支持 `--mode draft` 仅存草稿或 `--mode submit` 核对后提交，自动区分版权中心预设语言复选框与自定义输入框、校验全部字数上限、严禁写入登录密码）：
+
+```bash
+<PYTHON> "<SKILL_DIR>/scripts/generate_cpcc_submission_guide.py" \
+  --project-dir "<项目目录1>" \
+  --project-dir "<项目目录2>" \
+  --out-dir "<总归档目录>" \
+  --mode draft
+```
+
+### 14. 校内《软件著作权申请说明》与签章页归档打包（v3.0 新增）
+
+网报完成并下载每套《签章页》PDF 后，按本地配置文件（参考 `templates/approval_batch.example.json`，真实信息写入被 `.gitignore` 忽略的 `*.local.json`）一键生成带规范黑色单下划线、无版本号的单页 A4《软件著作权申请说明》，重命名签章页（`-签章页.pdf`）与文件夹（`<序号>-<软件名称>-<指导老师>-软件著作权申请说明与签章页`），清理旧版重复 `.docx`，并输出 UTF-8（`0x800`）CRC 校验压缩包：
+
+```bash
+<PYTHON> "<SKILL_DIR>/scripts/package_approval_and_signature.py" \
+  --config approval_batch.local.json
+```
+
+### 15. 单份终版归档与清理纪律（v3.0 新增）
+
+多项目收尾时，每个项目目录仅保留一份可直接上传的终版材料（`申请表信息.txt`、60 页源程序 PDF、操作手册 PDF、`<序号>-<软件名称>-<指导老师>-软件著作权申请说明与签章页/`），将唯一一份可编辑 `.docx` 归入 `可编辑原稿/`，与完整源码仓库（保留 `.git`）同目录存放，自动清理历史旧草稿与重复副本。
 
 ## 何时询问用户
 

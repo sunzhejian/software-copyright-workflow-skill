@@ -1,8 +1,8 @@
-# Software Copyright Materials Skill
+# Software Copyright Workflow Skill（v3.0 实战增强版）
 
-这是一个用于生成中文软件著作权申请资料的通用 Skill 仓库，适用于支持本地 Skill 目录机制的 coding agent 软件。
+这是一个面向中国软件著作权（CPCC R11）全流程交付的 Skill 仓库，基于上游开源项目 [Fokkyp/SoftwareCopyright-Skill](https://github.com/Fokkyp/SoftwareCopyright-Skill)（MIT License）结合**高校课题组 / 机构多项目批量申报实战工作流**深度扩展而成。
 
-项目地址：https://github.com/Fokkyp/SoftwareCopyright-Skill
+仓库地址：https://github.com/sunzhejian/software-copyright-workflow-skill
 
 真正的 Skill 位于：
 
@@ -10,9 +10,30 @@
 software-copyright-materials/
 ```
 
-安装时不要把仓库根目录当作普通单个 skill 复制。只需将 `software-copyright-materials/` 这个实际 skill 目录放置到你的 coding agent 软件要求的 skill 目录下，即可加载使用。
+## v3.0 实战增强亮点（相对上游 v2.5 新增）
 
-## 功能概览
+在保留上游全部真实源码抽取、人工门禁、业务理解、去 AI 味操作手册与 OfficeCLI 生成校验的基础上，补齐“从生成 Word 到成功提交网报、完成校内用印打包”的最后一公里：
+
+1. **PDF 原生导出与第 30 页防退件审计（`scripts/export_and_verify_pdf.py`）**：
+   - 自动清理 Word `styles.xml` 中残留的蓝色标题主题色（保证全篇 100% 纯黑 `#000000`）；
+   - 通过 Word 原生 COM（或 LibreOffice）导出并合并 **60 页源程序鉴别材料 PDF** 与 **操作手册 PDF**；
+   - 逐页校验 **第 1–59 页每页均 ≥ 50 行**（彻底堵住 Word 56 行/页导致的第 30 页仅剩 26 行退件陷阱）、页眉版本号与 1–60 连续页码、0 空白页、0 占位符及 **0 API 密钥/密码泄露**。
+2. **高校/机构批量配置档案与单份归档规范（`references/university_batch_workflow.md` + `templates/`）**：
+   - 使用本地 `.local.json`（默认被 `.gitignore` 忽略，零个人隐私入库）复用著作权人、硬件环境与开发工具口径；
+   - 规定单份终版目录结构（根目录终版 PDF/TXT + `可编辑原稿/` + 源码仓库），杜绝旧版副本混淆。
+3. **网报对照指南与安全 AI 填报提示词生成（`scripts/generate_cpcc_submission_guide.py`）**：
+   - 自动校验版权中心 R11 全部字段字数上限（50 / 100 / 500–1300 字），自动拆分预设编程语言复选框与自定义语言输入框；
+   - 支持一键生成 `--mode draft`（仅存草稿）或 `--mode submit`（核对确认页后提交）的无密码安全网报执行提示词。
+4. **校内《软件著作权申请说明》与签章页一键整理打包（`scripts/package_approval_and_signature.py`）**：
+   - 自动生成 1 页 A4 纯黑宋体/Times New Roman《软件著作权申请说明.docx》，所有关键信息（指导教师、教工号、申请学生、学号、《》内软件名、全体开发人员及学号）逐项带黑色单下划线、不带版本号；
+   - 自动为签章页添加 `-签章页.pdf` 后缀、按 `<序号>-<软件名称>-<指导老师>-软件著作权申请说明与签章页` 重命名文件夹、清理旧版重复说明，并打包为 UTF-8（`0x800`）CRC 校验压缩包。
+5. **GIS 实景底图防泄露与前端截图避坑清单（`references/ui_polish_and_security.md`）**：
+   - 明确“静态预拼接卫星底图 + `.env.local` 隔离”方案，杜绝地图 API Key 进入前端包或 60 页代码 PDF；
+   - 收录浅色主题深色登录面板对比度修复、Playwright CLI 内存态登录侧栏点击截图及 OfficeCLI 新版兼容参数。
+
+---
+
+## 原版核心功能概览（致谢上游 Fokkyp/SoftwareCopyright-Skill）
 
 > **本项目完全免费。请不要相信任何使用本项目包装出来的付费服务。**
 
