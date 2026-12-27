@@ -1,16 +1,22 @@
-# Software Copyright Workflow Skill（v3.0 实战增强版）
+<div align="center">
 
-这是一个面向中国软件著作权（CPCC R11）全流程交付的 Skill 仓库，基于上游开源项目 [Fokkyp/SoftwareCopyright-Skill](https://github.com/Fokkyp/SoftwareCopyright-Skill)（MIT License）结合**高校课题组 / 机构多项目批量申报实战工作流**深度扩展而成。
+<img src=".github/readme-art/cover.svg" alt="" width="960">
 
-仓库地址：https://github.com/sunzhejian/software-copyright-workflow-skill
+# Software Copyright Workflow Skill<br>（v3.0 实战增强版）
 
-真正的 Skill 位于：
+这是一个面向<strong>中国软件著作权（CPCC R11）</strong>全流程交付的 Skill 仓库，基于上游开源项目 [Fokkyp/SoftwareCopyright-Skill](https://github.com/Fokkyp/SoftwareCopyright-Skill)（MIT License）结合**高校课题组 / 机构多项目批量申报实战工作流**深度扩展而成。
+
+<strong>仓库地址：</strong>https://github.com/sunzhejian/software-copyright-workflow-skill
+
+</div>
+
+<strong>真正的 Skill 位于：</strong>
 
 ```text
 software-copyright-materials/
 ```
 
-## v3.0 实战增强亮点（相对上游 v2.5 新增）
+## <img src=".github/readme-art/spark.svg" alt="" width="30" height="23" align="absmiddle">v3.0 实战增强亮点（相对上游 v2.5 新增）
 
 在保留上游全部真实源码抽取、人工门禁、业务理解、去 AI 味操作手册与 OfficeCLI 生成校验的基础上，补齐“从生成 Word 到成功提交网报、完成校内用印打包”的最后一公里：
 
@@ -33,7 +39,7 @@ software-copyright-materials/
 
 ---
 
-## 原版核心功能概览（致谢上游 Fokkyp/SoftwareCopyright-Skill）
+## <img src=".github/readme-art/layers.svg" alt="" width="30" height="23" align="absmiddle">原版核心功能概览（致谢上游 Fokkyp/SoftwareCopyright-Skill）
 
 > **本项目完全免费。请不要相信任何使用本项目包装出来的付费服务。**
 
@@ -51,7 +57,9 @@ software-copyright-materials/
 - **本地生成，资料可控**：默认在当前项目目录生成材料，代码、文档和草稿都留在本地，方便开发者自行审阅、修改和归档。
 - **提供完整 demo**：仓库内提供 [`生成demo/软件著作权申请资料/`](生成demo/软件著作权申请资料/)，可以直接点击查看生成后的草稿、正式资料和填报辅助文件。
 
-## 演示截图
+## <img src=".github/readme-art/picture.svg" alt="" width="30" height="23" align="absmiddle">演示截图
+
+<div align="center">
 
 | 生成流程 | 生成流程 |
 |---------|---------|
@@ -59,7 +67,9 @@ software-copyright-materials/
 | ![软著材料生成演示 3](docs/screenshots/demo-3.png) | ![软著材料生成演示 4](docs/screenshots/demo-4.png) |
 | ![软著材料生成演示 5](docs/screenshots/demo-5.png) | ![软著材料生成演示 6](docs/screenshots/demo-6.png) |
 
-## 目录结构
+</div>
+
+## <img src=".github/readme-art/tree.svg" alt="" width="30" height="23" align="absmiddle">目录结构
 
 ```text
 .
@@ -87,7 +97,7 @@ software-copyright-materials/
             └── 软件名称-代码(后30页).docx
 ```
 
-## 下载并安装
+## <img src=".github/readme-art/download.svg" alt="" width="30" height="23" align="absmiddle">下载并安装
 
 先获取本仓库。会用 Git 的用户执行：
 
@@ -120,7 +130,7 @@ cp -R software-copyright-materials "$PROJECT_SKILLS_DIR/"
 
 复制完成后，按你的 coding agent 软件要求重启会话、刷新 skill 列表或重新加载配置。
 
-## 运行要求和环境校验
+## <img src=".github/readme-art/terminal.svg" alt="" width="30" height="23" align="absmiddle">运行要求和环境校验
 
 ### 必需环境
 
@@ -130,13 +140,13 @@ cp -R software-copyright-materials "$PROJECT_SKILLS_DIR/"
 - 生成完成后会继续通过 OfficeCLI 统一 DOCX 主题字体为宋体和 Times New Roman，并重新读取主题校验，避免 WPS 因默认的等线、Calibri、Calibri Light 提示缺失字体。
 - **可读取的项目源码**：代码材料必须从真实项目中抽取，所以需要在代码助手中打开或指定你的项目目录。
 
-Windows PowerShell 使用 OfficeCLI 官方全局安装命令：
+<strong>Windows PowerShell 使用 OfficeCLI 官方全局安装命令：</strong>
 
 ```powershell
 irm https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/main/install.ps1 | iex
 ```
 
-macOS / Linux 使用官方安装命令：
+<strong>macOS / Linux 使用官方安装命令：</strong>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/main/install.sh | bash
@@ -171,7 +181,7 @@ officecli --version
 软件著作权申请资料/环境检查.json
 ```
 
-环境检查会告诉你：
+<strong>环境检查会告诉你：</strong>
 
 - 当前 Python 是否满足 3.10+。
 - Markdown 草稿、TXT、OfficeCLI DOCX、OpenXML 校验和预览是否可用。
@@ -186,7 +196,7 @@ officecli --version
 2. 切换到固定验证版本 `1.0.151`。
 3. 明确承担兼容性风险并使用其他版本（生成时必须显式传入 `--allow-untested-officecli`）。
 
-没有可用 OfficeCLI 时不会伪装生成 DOCX，也不会自动回退到另一套写入实现。它不会在你不确认的情况下静默安装依赖。
+> 没有可用 OfficeCLI 时不会伪装生成 DOCX，也不会自动回退到另一套写入实现。它不会在你不确认的情况下静默安装依赖。
 
 进入截图阶段后，skill 只提供 Playwright CLI 自动截图和用户自行截图两种正常方式；用户也可以明确选择暂不截图。选择自动截图时会运行：
 
@@ -197,7 +207,7 @@ officecli --version
 
 这一步会同时检查 PATH 与 npm 全局可执行目录，并实际执行 `--version`。只有确认版本为 `0.1.20` 后才会启动项目开发服务和浏览器；开发服务在后台运行并读取真实监听地址，不会以前台长期命令阻塞任务。所有截图必须实际保存到 `软件著作权申请资料/截图原始/`，随后生成 `截图/截图清单.json` 供 OfficeCLI 插入操作手册。
 
-## 基本使用
+## <img src=".github/readme-art/bolt.svg" alt="" width="30" height="23" align="absmiddle">基本使用
 
 安装或加载完成后，在代码助手中打开需要生成软著资料的项目，然后直接说：
 
@@ -209,11 +219,11 @@ officecli --version
 
 代码助手会按流程引导填写信息、确认草稿，并在当前项目目录下生成 `软件著作权申请资料/`。
 
-## 开源协议
+## <img src=".github/readme-art/scale.svg" alt="" width="30" height="23" align="absmiddle">开源协议
 
 本项目采用 [MIT License](LICENSE) 开源。你可以自由使用、复制、修改、分发，也可以基于它继续开发自己的版本。使用者仍需自行核对生成材料是否符合实际项目和官网当前要求。
 
-## 代码材料说明
+## <img src=".github/readme-art/code.svg" alt="" width="30" height="23" align="absmiddle">代码材料说明
 
 依据软件著作权申请材料要求，代码鉴别材料应来自申请软件本身。本 skill 不通过 AI 生成项目代码，也不编造不存在的源码内容。
 
@@ -221,9 +231,9 @@ officecli --version
 
 源码候选不依赖固定的语言扩展名列表。脚本会通过文件内容识别可读源码并排除明确的文档、配置、二进制和生成文件，因此 Godot、GameMaker、C/C++、Dart 以及后续出现的新脚本扩展名无需逐个加入白名单。项目中的 Markdown、TXT、DOCX、PDF、ODT、DOC、WPS 及带有设计/需求/架构线索的文档也会进入业务证据；无法自动提取正文的二进制文档仍会登记路径，供模型进一步读取。
 
-## 官网填报和提交
+## <img src=".github/readme-art/upload.svg" alt="" width="30" height="23" align="absmiddle">官网填报和提交
 
-官方入口：
+<strong>官方入口：</strong>
 
 - 中国版权保护中心：https://www.ccopyright.com.cn/
 - 著作权登记系统：https://register.ccopyright.com.cn/login.html
@@ -235,7 +245,11 @@ officecli --version
 
 著作权申请表按照以下图片填写。
 
+<div align="center">
+
 ![著作权申请表填写示例](docs/screenshots/著作权申请表.png)
+
+</div>
 
 ### 申请流程
 
@@ -248,7 +262,7 @@ officecli --version
 
 ### 生成文件怎么用
 
-`申请表信息.txt` 是填报辅助文件，用来帮助开发者在官网填写申请表，不是直接上传的申请材料。
+> `申请表信息.txt` 是填报辅助文件，用来帮助开发者在官网填写申请表，不是直接上传的申请材料。
 
 `docx` 文件是本地编辑稿，方便开发者在 Word、WPS 或 Pages 中继续修改。提交官网前，请将需要上传的 `docx` 文件导出或另存为 PDF，再按官网要求上传。
 
@@ -260,7 +274,9 @@ officecli --version
 - 不足 60 页时生成的全部代码材料
 
 申请人身份证明、权属证明、委托材料等其他文件，请按官网页面要求另行准备并上传。
-## Star History
+## <img src=".github/readme-art/star.svg" alt="" width="30" height="23" align="absmiddle">Star History
+
+<div align="center">
 
 <a href="https://www.star-history.com/?repos=fokkyp%2Fsoftwarecopyright-skill&type=date&legend=bottom-right">
  <picture>
@@ -269,6 +285,8 @@ officecli --version
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=fokkyp/softwarecopyright-skill&type=date&legend=bottom-right" />
  </picture>
 </a>
+
+</div>
 
 
 <p align="left"><sub>友情连接：<a href="https://linux.do/">Linux Do 社区</a> · <a href="https://www.v2ex.com/">V2EX</a></sub></p>
